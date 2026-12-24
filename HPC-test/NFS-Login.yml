@@ -1,0 +1,29 @@
+---
+- name: Setting up NFS
+  hosts: login
+  become: true
+
+
+  tasks:
+    - name : Install nfs
+      apt:
+        name: nfs-kernel-server
+        state: present
+
+
+    - name: adding configs
+      template:
+        src: ./templates/exports.j2
+        dest: /etc/exports
+
+    - name: Starting NFS server
+      systemd_service:
+        name: nfs-kernel-server
+        state: started
+        enabled: true
+
+
+    - name: Export the /home NFS share
+      command: exportfs -a
+
+

@@ -1,0 +1,28 @@
+---
+- name: Setting up NFS
+  hosts: client
+  become: true
+
+
+  tasks:
+    - name : Install nfs
+      apt:
+        name: nfs-common
+        state: present
+
+
+    - name: Adding shared home
+      ansible.posix.mount:
+        src: 10.0.20.11:/home
+        path: /home
+        fstype: nfs
+        opts: defaults
+        state: mounted
+          
+    - name: Adding shared files
+      ansible.posix.mount:
+        src: 10.0.20.11:/opt
+        path: /opt
+        fstype: nfs
+        opts: defaults
+        state: mounted
